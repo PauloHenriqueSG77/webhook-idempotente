@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webhook idempotente — Paulo Henrique ツ</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <h1>Webhook idempotente <span>ツ</span></h1>
+  <p>Receptor de eventos que processa cada entrega <strong>uma única vez</strong>,
+  mesmo quando o remetente reenvia.</p>
+  <ul>
+    <li>Assinatura HMAC-SHA256 com segredo só no ambiente do servidor</li>
+    <li>Timestamp com tolerância de 5 minutos contra replay</li>
+    <li>Idempotência por <code>X-Event-Id</code> único no banco</li>
+    <li>Mesmo id com payload diferente responde 409, sem sobrescrever</li>
+    <li>Payload limitado, validação de entrada e limite de requisições</li>
+  </ul>
+  <p>Endpoint: <code>POST /webhooks/events</code> — detalhes e exemplo de
+  envio assinado no README do repositório.</p>
+</main>
+<footer><span class="oguro">oguro</span></footer>
+</body>
+</html>
